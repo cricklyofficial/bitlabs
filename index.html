@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paid Surveys - Privacy Policy & Terms of Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a3a52 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a3a52 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #a0e7e5;
+            margin-bottom: 5px;
+        }
+
+        .header .tagline {
+            font-size: 12px;
+            color: #7cb342;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            background: #f9f9f9;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 18px 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-button:hover {
+            color: #7cb342;
+            background: rgba(124, 179, 66, 0.05);
+        }
+
+        .tab-button.active {
+            color: #7cb342;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #7cb342, #558b2f);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                width: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            to {
+                width: 100%;
+                left: 0;
+                transform: translateX(0);
+            }
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+            min-height: 600px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typography */
+        .tab-content h2 {
+            color: #2d5f3f;
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #7cb342;
+        }
+
+        .tab-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .tab-content h3 {
+            color: #1a3a52;
+            font-size: 15px;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .tab-content p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .tab-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tab-content li {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .tab-content strong {
+            color: #1a3a52;
+            font-weight: 600;
+        }
+
+        /* Scrollbar styling */
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: #7cb342;
+            border-radius: 4px;
+        }
+
+        .content::-webkit-scrollbar-thumb:hover {
+            background: #558b2f;
+        }
+
+        /* Footer */
+        .footer {
+            background: #f9f9f9;
+            padding: 20px 40px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .footer a {
+            color: #7cb342;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                border-bottom: 1px solid #eee;
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+
+            .tab-button.active::after {
+                height: 2px;
+                bottom: -1px;
+            }
+
+            .content {
+                padding: 25px 20px;
+                min-height: 400px;
+            }
+
+            .tab-content h2 {
+                font-size: 17px;
+                margin-top: 20px;
+            }
+
+            .tab-content h3 {
+                font-size: 14px;
+                margin-top: 15px;
+            }
+
+            .tab-content p,
+            .tab-content li {
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 15px 20px;
+                font-size: 11px;
+            }
+        }
+
+        /* Last updated badge */
+        .last-updated {
+            display: inline-block;
+            background: #f0f8f5;
+            color: #2d5f3f;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Paid Surveys</h1>
+            <p>by SmartNest Labs</p>
+            <div class="tagline">Building Smart Mobile Experiences</div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab(event, 'privacy')">
+                Privacy Policy
+            </button>
+            <button class="tab-button" onclick="switchTab(event, 'terms')">
+                Terms of Service
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Privacy Policy -->
+            <div id="privacy" class="tab-content active">
+                <div class="last-updated">Last Updated: August 2026</div>
+
+                <h2>Privacy Policy</h2>
+
+                <h3>1. Introduction</h3>
+                <p>SmartNest Labs ("Company", "we", "us", "our") operates the Paid Surveys mobile application (the "App"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application.</p>
+                <p>Please read this Privacy Policy carefully. If you do not agree with our policies and practices, please do not use our App. By accessing and using Paid Surveys, you acknowledge that you have read, understood, and agree to be bound by all the terms of this Privacy Policy.</p>
+
+                <h3>2. Information We Collect</h3>
+                <p><strong>Account Registration:</strong> Email address, phone number, first and last name, password (encrypted), and profile information.</p>
+                <p><strong>Survey and Activity Data:</strong> Survey participation history, transaction records, wallet activity and balance, and referral information.</p>
+                <p><strong>Device Information:</strong> Device model and operating system</p>
+                <p><strong>Usage Information:</strong> Pages/features accessed, time spent in the App, actions performed, and error logs.</p>
+
+                <h3>3. How We Use Your Information</h3>
+                <p><strong>Service Delivery:</strong> Creating accounts, processing surveys, managing wallets, and sending verification emails.</p>
+                <p><strong>Improvement:</strong> Analyzing usage patterns, improving features, conducting research, and detecting fraud.</p>
+                <p><strong>Communication:</strong> Sending transactional emails and responding to inquiries.</p>
+                <p><strong>Legal:</strong> Complying with laws, protecting rights, and enforcing policies.</p>
+
+                <h3>4. Third-Party Service Providers</h3>
+                <p>We share information with trusted third-party providers who perform services on our behalf:</p>
+                <ul>
+                    <li><strong>CPX Research:</strong> Survey participation and completion data</li>
+                    <li><strong>Resend:</strong> Email delivery service</li>
+                    <li><strong>Cloud Services:</strong> Database hosting and backup</li>
+                    <li><strong>Analytics:</strong> Anonymous usage analytics</li>
+                </ul>
+
+                <h3>5. Data Retention</h3>
+                <ul>
+                    <li>Account Data: Retained while active and 30 days after deletion</li>
+                    <li>Transaction Records: Retained for 7 years (tax purposes)</li>
+                    <li>Verification Tokens: Deleted after verification or 24 hours</li>
+                    <li>Logs: Retained for 90 days</li>
+                </ul>
+
+                <h3>6. Data Security</h3>
+                <p><strong>Technical Security:</strong> HTTPS/TLS encryption, encrypted storage, secure API authentication, and regular security audits.</p>
+                <p><strong>Important Note:</strong> While we implement strong security measures, no system is 100% secure. You are responsible for maintaining password confidentiality.</p>
+
+                <h3>7. Your Privacy Rights</h3>
+                <ul>
+                    <li>Right to Access: Request all personal data we hold</li>
+                    <li>Right to Correction: Update your account information</li>
+                    <li>Right to Deletion: Request account and data deletion</li>
+                    <li>Right to Data Portability: Receive data in portable format</li>
+                    <li>Right to Withdraw Consent: Opt out of email communications</li>
+                </ul>
+                <p>To exercise these rights, email: <strong>hello.smartnestlabs@gmail.com</strong></p>
+
+                <h3>8. Children's Privacy</h3>
+                <p>Paid Surveys is not intended for children under 13 years of age. We do not knowingly collect information from children under 13. If we become aware of such collection, we will delete the information immediately.</p>
+
+                <h3>9. Contact Us</h3>
+                <p>
+                    <strong>📧 Email:</strong>
+                    <a href="mailto:hello.smartnestlabs@gmail.com" style="color: #2563eb; text-decoration: none;">
+                        hello.smartnestlabs@gmail.com
+                    </a>
+                </p>
+                <p>
+                    <strong>🌐 Website:</strong>
+                    <a href="https://smartnestlabs.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #2563eb; text-decoration: none;">
+                        smartnestlabs.com
+                    </a>
+                </p>
+                <p>We will respond to inquiries within 1-2 business days.</p>
+            </div>
+
+            <!-- Terms of Service -->
+            <div id="terms" class="tab-content">
+                <div class="last-updated">Last Updated: August 2026</div>
+
+                <h2>Terms of Service</h2>
+
+                <h3>1. Agreement to Terms</h3>
+                <p>By downloading, installing, and using the Paid Surveys mobile application ("App"), you agree to be bound by these Terms of Service. If you do not agree, please do not use this service.</p>
+
+                <h3>2. Description of Service</h3>
+                <p>Paid Surveys is a mobile application that allows users to:</p>
+                <ul>
+                    <li>Participate in online surveys provided by third-party survey providers</li>
+                    <li>Earn reward points (Coins) for completed surveys</li>
+                    <li>Manage a digital wallet to track earned rewards</li>
+                    <li>Refer friends and earn referral bonuses</li>
+                </ul>
+
+                <h3>3. User Eligibility</h3>
+                <p>You represent and warrant that:</p>
+                <ul>
+                    <li>You are at least 18 years of age</li>
+                    <li>You are capable of entering a legal contract</li>
+                    <li>You will not use the App for illegal purposes</li>
+                    <li>You will comply with all applicable laws and regulations</li>
+                </ul>
+
+                <h3>4. Account Registration</h3>
+                <p><strong>Account Creation:</strong> You must provide accurate email, phone number, name, and password.</p>
+                <p><strong>Account Security:</strong> You are responsible for maintaining password confidentiality and all account activities.</p>
+                <p><strong>Accurate Information:</strong> You agree to provide truthful, current, and complete information.</p>
+
+                <h3>5. Survey Participation and Rewards</h3>
+                <p><strong>Survey Terms:</strong> Survey availability varies and is not guaranteed. Eligibility depends on your profile and demographics.</p>
+                <p><strong>Reward Redemption:</strong> Rewards are credited upon successful completion and are subject to verification.</p>
+                <p><strong>Fraudulent Activities:</strong> Invalid completions may result in reward reversal.</p>
+
+                <h3>6. Prohibited Activities</h3>
+                <p><strong>You agree NOT to:</strong></p>
+                <ul>
+                    <li>Complete surveys dishonestly or provide false information</li>
+                    <li>Use automated tools, bots, or VPNs</li>
+                    <li>Create multiple accounts to circumvent restrictions</li>
+                    <li>Engage in any fraudulent or illegal activity</li>
+                    <li>Reverse engineer or modify the App</li>
+                </ul>
+                <p><strong>Consequences:</strong> Violation results in immediate account termination and forfeiture of rewards.</p>
+
+                <h3>7. Wallet and Rewards</h3>
+                <p><strong>Wallet Terms:</strong> Your wallet holds earned Coins. Coins are virtual currency with no monetary value and cannot be sold or transferred.</p>
+                <p><strong>Withdrawal:</strong> Withdrawals are available through approved payment partners. Processing takes 5-10 business days.</p>
+                <p><strong>Refunds:</strong> Rewards are generally non-refundable once credited, except in cases of fraud or error.</p>
+
+                <h3>8. Referral Program</h3>
+                <p><strong>How It Works:</strong> Earn bonus Coins by inviting friends. Both parties receive bonuses upon registration completion.</p>
+                <p><strong>Restrictions:</strong> Referrals must be genuine. Bonus Coins are reversed if we detect fraud or abuse.</p>
+
+                <h3>9. Disclaimers</h3>
+                <p><strong>As-Is Service:</strong> Paid Surveys is provided without warranties. We do not guarantee uninterrupted service, survey availability, or specific rewards.</p>
+                <p><strong>Third-Party Services:</strong> We are not liable for third-party survey platforms or services.</p>
+
+                <h3>10. Limitation of Liability</h3>
+                <p>To the maximum extent permitted by law, we are not liable for any indirect, incidental, or consequential damages. Our total liability shall not exceed the amount you have earned in Coins in the past 12 months.</p>
+
+                <h3>11. Termination</h3>
+                <p><strong>By You:</strong> Delete your account anytime through settings or email us.</p>
+                <p><strong>By Us:</strong> We may terminate immediately if you violate these Terms or engage in fraud/abuse.</p>
+                <p><strong>Upon Termination:</strong> All access is revoked and unredeemed Coins are forfeited.</p>
+
+                <h3>12. Contact Information</h3>
+                <p>
+                    <strong>📧 Email:</strong>
+                    <a href="mailto:hello.smartnestlabs@gmail.com" style="color: #2563eb; text-decoration: none;">
+                        hello.smartnestlabs@gmail.com
+                    </a>
+                </p>
+                <p>
+                    <strong>🌐 Website:</strong>
+                    <a href="https://smartnestlabs.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #2563eb; text-decoration: none;">
+                        smartnestlabs.com
+                    </a>
+                </p>
+                <p>We will respond to inquiries within 1-2 business days.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 SmartNest Labs. All rights reserved. | 
+            <a href="mailto:hello.smartnestlabs@gmail.com">Contact Us</a> | 
+            <a href="https://smartnestlabs.com" target="_blank">Website</a></p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top of content
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                const buttons = document.querySelectorAll('.tab-button');
+                const activeButton = document.querySelector('.tab-button.active');
+                const activeIndex = Array.from(buttons).indexOf(activeButton);
+
+                let nextIndex;
+                if (e.key === 'ArrowRight') {
+                    nextIndex = (activeIndex + 1) % buttons.length;
+                } else {
+                    nextIndex = (activeIndex - 1 + buttons.length) % buttons.length;
+                }
+
+                buttons[nextIndex].click();
+            }
+        });
+    </script>
+</body>
+</html>
